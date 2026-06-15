@@ -26,7 +26,13 @@ apiClient.interceptors.request.use((config) => {
 apiClient.interceptors.response.use(
   (response) => response,
   (error: AxiosError<ApiError>) => {
-    if (error.response?.status === 401) {
+    // Only auto-redirect when a previously authenticated session expires.
+    // A 401 on /sign-in or /sign-up is just a validation failure — let the
+    // page handler display it instead of wiping the form and redirecting.
+    const isAuthEndpoint = /\/auth\/(sign-in|sign-up)$/.test(
+      error.config?.url ?? '',
+    );
+    if (error.response?.status === 401 && !isAuthEndpoint && tokenStorage.get()) {
       tokenStorage.remove();
       window.location.href = '/sign-in';
     }

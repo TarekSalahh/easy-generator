@@ -6,6 +6,8 @@ import { useAuth } from '@/context/AuthContext';
 import { signInSchema, type SignInFormData } from '@/schemas/auth.schemas';
 import { extractErrorMessage } from '@/api/client';
 import { Input } from '@/components/ui/Input';
+import { PasswordInput } from '@/components/ui/PasswordInput';
+
 import { Button } from '@/components/ui/Button';
 import { Alert } from '@/components/ui/Alert';
 import { AuthLayout } from '@/components/AuthLayout';
@@ -50,9 +52,8 @@ export function SignInPage() {
           {...register('email')}
         />
 
-        <Input
+        <PasswordInput
           label="Password"
-          type="password"
           autoComplete="current-password"
           placeholder="Your password"
           error={errors.password?.message}
